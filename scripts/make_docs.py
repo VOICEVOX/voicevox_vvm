@@ -33,7 +33,7 @@ class StyleEntry:
     style_id: int
 
 
-VvmCategory = Literal["talk", "song", "nemo_talk"]
+VvmCategory = Literal["talk", "song", "humming", "nemo_talk"]
 
 
 def main():
@@ -156,10 +156,11 @@ def get_vvm_files() -> list[Path]:
 
 
 def generate_vvm_text(vvm_files: list[Path]):
-    """vvmファイル内のmetas.jsonを読み込み、トーク・ソング・Nemoトーク用の分離されたテーブルを生成"""
+    """vvmファイル内のmetas.jsonを読み込み、トーク・ソング・ハミング・Nemoトーク用の分離されたテーブルを生成"""
 
     talk_entries: list[StyleEntry] = []
     song_entries: list[StyleEntry] = []
+    humming_entries: list[StyleEntry] = []
     nemo_talk_entries: list[StyleEntry] = []
 
     for vvm_file in vvm_files:
@@ -184,6 +185,8 @@ def generate_vvm_text(vvm_files: list[Path]):
                                 talk_entries.append(entry_data)
                             case "song":
                                 song_entries.append(entry_data)
+                            case "humming":
+                                humming_entries.append(entry_data)
                             case "nemo_talk":
                                 nemo_talk_entries.append(entry_data)
                             case _:
@@ -195,6 +198,8 @@ def generate_vvm_text(vvm_files: list[Path]):
     output_text += "\n"
     output_text += generate_table("ソング", song_entries)
     output_text += "\n"
+    output_text += generate_table("ハミング", humming_entries)
+    output_text += "\n"
     output_text += generate_table("Nemo トーク", nemo_talk_entries)
     output_text += "\n"
     output_text += generate_notes()
@@ -205,11 +210,14 @@ def generate_vvm_text(vvm_files: list[Path]):
 def get_vvm_category(vvm_file: Path, style: dict) -> VvmCategory:
     """VVMのカテゴリを判定"""
     style_type = style.get("type", None)
-    is_song = style_type in ["frame_decode", "singing_teacher", "sing"]
+    is_song = style_type in ["singing_teacher", "sing"]
+    is_humming = style_type == "frame_decode"
     is_nemo = re.match(r"^n\d+\.vvm$", vvm_file.name) is not None
 
     if is_song:
         return "song"
+    elif is_humming:
+        return "humming"
     else:
         if is_nemo:
             return "nemo_talk"
@@ -232,7 +240,7 @@ def generate_notes() -> str:
     notes_text = "## 備考\n\n"
     notes_text += "VVM ファイル名の頭文字で種類を分けています。\n\n"
     notes_text += "- 頭文字なし（数字から始まる）：トーク用\n"
-    notes_text += "- `s` から始まる：ソング用\n"
+    notes_text += "- `s` から始まる：ソング・ハミング用\n"
     notes_text += "- `n` から始まる：Nemo 用\n"
     return notes_text
 
