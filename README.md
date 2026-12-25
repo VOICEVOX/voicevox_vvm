@@ -61,6 +61,13 @@ https://zunko.jp/con_ongen_kiyaku.html
 利用規約の詳細は以下をご確認ください。  
 https://tsumugi-official.studio.site/rule
 
+## 雨晴はう
+
+雨晴はうの音声ライブラリを用いて生成した音声は、「VOICEVOX:雨晴はう」とクレジットを記載すれば、商用・非商用で利用可能です。
+
+利用規約の詳細は以下をご確認ください。  
+https://amehau.com/?page_id=225
+
 ## 波音リツ
 
 波音リツの音声ライブラリを用いて生成した音声は、「VOICEVOX:波音リツ」とクレジットを記載すれば、商用・非商用で利用可能です。
@@ -124,7 +131,7 @@ https://frontier.creatia.cc/fanclubs/413/posts/4507
 WhiteCUL の音声ライブラリを用いて生成した音声は、「VOICEVOX:WhiteCUL」とそれぞれクレジットを記載すれば、商用・非商用で利用可能です。
 
 利用規約の詳細は以下をご確認ください。  
-https://www.whitecul.com/guideline
+https://www.whitecul.net/guideline
 
 ## 後鬼
 
